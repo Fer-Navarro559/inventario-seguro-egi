@@ -1,0 +1,19 @@
+[
+  {
+    "equipo_id": "EQ-1001",
+    "tipo": "desktop",
+    "fabricante": "Dell",
+    "modelo": "OptiPlex 7090",
+    "sistema_operativo": "Ubuntu Desktop 24.04 LTS",
+    "componentes": {
+      "cpu": "Intel Core i7-11700 @ 2.50GHz",
+      "ram_gb": 16,
+      "almacenamiento": "512GB SSD NVMe M.2"
+    },
+    "perifericos": {
+      "monitor_modelo": "Dell P2419H 24\"",
+      "teclado": "Genius SlimStar USB",
+      "mouse": "Logitech M170 Inalambrico"
+    }
+  }
+]
