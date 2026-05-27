@@ -1,60 +1,73 @@
 import './style.css'
-import javascriptLogo from './assets/javascript.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import { setupCounter } from './counter.js'
 
-document.querySelector('#app').innerHTML = `
-<section id="center">
-  <div class="hero">
-    <img src="${heroImg}" class="base" width="170" height="179">
-    <img src="${javascriptLogo}" class="framework" alt="JavaScript logo"/>
-    <img src="${viteLogo}" class="vite" alt="Vite logo" />
-  </div>
-  <div>
-    <h1>Get started</h1>
-    <p>Edit <code>src/main.js</code> and save to test <code>HMR</code></p>
-  </div>
-  <button id="counter" type="button" class="counter"></button>
-</section>
+// URL de nuestra API del Backend
+const API_URL = 'http://localhost:3000';
 
-<div class="ticks"></div>
+// Elementos del DOM (Login)
+const loginSection = document.getElementById('login-section');
+const loginForm = document.getElementById('login-form');
+const loginError = document.getElementById('login-error');
 
-<section id="next-steps">
-  <div id="docs">
-    <svg class="icon" role="presentation" aria-hidden="true"><use href="/icons.svg#documentation-icon"></use></svg>
-    <h2>Documentation</h2>
-    <p>Your questions, answered</p>
-    <ul>
-      <li>
-        <a href="https://vite.dev/" target="_blank">
-          <img class="logo" src="${viteLogo}" alt="" />
-          Explore Vite
-        </a>
-      </li>
-      <li>
-        <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank">
-          <img class="button-icon" src="${javascriptLogo}" alt="">
-          Learn more
-        </a>
-      </li>
-    </ul>
-  </div>
-  <div id="social">
-    <svg class="icon" role="presentation" aria-hidden="true"><use href="/icons.svg#social-icon"></use></svg>
-    <h2>Connect with us</h2>
-    <p>Join the Vite community</p>
-    <ul>
-      <li><a href="https://github.com/vitejs/vite" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#github-icon"></use></svg>GitHub</a></li>
-      <li><a href="https://chat.vite.dev/" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#discord-icon"></use></svg>Discord</a></li>
-      <li><a href="https://x.com/vite_js" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#x-icon"></use></svg>X.com</a></li>
-      <li><a href="https://bsky.app/profile/vite.dev" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#bluesky-icon"></use></svg>Bluesky</a></li>
-    </ul>
-  </div>
-</section>
+// Elementos del DOM (Panel de Búsqueda)
+const searchSection = document.getElementById('search-section');
+const userDisplay = document.getElementById('user-display');
+const btnLogout = document.getElementById('btn-logout');
+const btnBuscar = document.getElementById('btn-buscar');
+const equipoIdInput = document.getElementById('equipo-id');
+const resultadoContainer = document.getElementById('resultado-container');
 
-<div class="ticks"></div>
-<section id="spacer"></section>
-`
+// 1. Manejo del Login (Simulación LDAP por ahora)
+loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const username = document.getElementById('username').value;
+    const contrasenia = document.getElementById('password').value;
 
-setupCounter(document.querySelector('#counter'))
+    // Aquí irá la petición real al backend más adelante.
+    // Por ahora, simulamos un ingreso exitoso para probar la interfaz:
+    if (username && contrasenia) {
+        loginSection.style.display = 'none';
+        searchSection.style.display = 'block';
+        userDisplay.textContent = username;
+        loginError.style.display = 'none';
+    } else {
+        loginError.style.display = 'block';
+    }
+});
+
+// 2. Manejo del Buscador (Fetch al Backend)
+btnBuscar.addEventListener('click', async () => {
+    const id = equipoIdInput.value.trim();
+    if (!id) return alert('Por favor, ingresa un ID de equipo');
+
+    try {
+        // Hacemos una prueba tocando el endpoint de salud del Back
+        const resHealth = await fetch(`${API_URL}/health`);
+        const dataHealth = await resHealth.json();
+        console.log('Conexión con el Backend:', dataHealth.message);
+
+        // Simulamos la respuesta unificada que devolverá el controlador del Back
+        resultadoContainer.style.display = 'grid';
+        
+        // Datos de SQL
+        document.getElementById('res-aula').textContent = 'Laboratorio de Informática 1';
+        document.getElementById('res-banco').textContent = 'Banco 5';
+        document.getElementById('res-responsable').textContent = 'Ing. Juan Perez';
+
+        // Datos de Mongo
+        document.getElementById('res-cpu').textContent = 'Intel Core i7-11700';
+        document.getElementById('res-ram').textContent = '16GB DDR4';
+        document.getElementById('res-disco').textContent = '512GB SSD NVMe';
+
+    } catch (error) {
+        console.error('Error al conectar con el backend:', error);
+        alert('No se pudo conectar con el backend. ¿Está encendido el servidor en el puerto 3000?');
+    }
+});
+
+// 3. Cerrar Sesión
+btnLogout.addEventListener('click', () => {
+    searchSection.style.display = 'none';
+    resultadoContainer.style.display = 'none';
+    loginSection.style.display = 'block';
+    loginForm.reset();
+});
