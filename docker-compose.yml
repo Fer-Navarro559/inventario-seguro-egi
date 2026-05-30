@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: inventario-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  ldap:
+    image: osixia/openldap:latest
+    container_name: inventario-ldap
+    environment:
+      - LDAP_ORGANISATION=ITU
+      - LDAP_DOMAIN=itu.edu
+      - LDAP_ADMIN_PASSWORD=admin
+    ports:
+      - "389:389"
+      
+
+  backend:
+    build: ./backend-api
+    container_name: inventario-backend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./backend-api:/app
+      - /app/node_modules
+    depends_on:
+      - mongodb
+      - ldap
+    environment:
+      - PORT=3000
+      - MONGO_URI=mongodb://mongodb:27017
+      - MONGO_DATABASE=InventarioDB
+      - LDAP_URL=ldap://ldap:389
+      - LDAP_BASEDN=dc=itu,dc=edu
+
+      - SQL_SERVER=192.168.100.10 
+      - SQL_USER=sa
+      - SQL_PASSWORD=TuPasswordFuerte123
+      - SQL_DATABASE=UbicacionDB
+
+
+  frontend:
+    build: ./inventario-web
+    container_name: inventario-frontend
+    ports:
+      - "8080:80" 
+    depends_on:
+      - backend
+
+volumes:
+  mongo_data:
