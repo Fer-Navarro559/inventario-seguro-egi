@@ -4,16 +4,173 @@
     "tipo": "desktop",
     "fabricante": "Dell",
     "modelo": "OptiPlex 7090",
+    "numero_serie": "DL-7090-ITU-001",
     "sistema_operativo": "Ubuntu Desktop 24.04 LTS",
+    "estado_hardware": "operativo",
     "componentes": {
       "cpu": "Intel Core i7-11700 @ 2.50GHz",
       "ram_gb": 16,
-      "almacenamiento": "512GB SSD NVMe M.2"
+      "almacenamiento": "512GB SSD NVMe M.2",
+      "gpu": "Intel UHD Graphics 750",
+      "placa_red": "Intel Ethernet I219-LM"
     },
     "perifericos": {
-      "monitor_modelo": "Dell P2419H 24\"",
+      "monitor_modelo": "Dell P2419H 24 pulgadas",
       "teclado": "Genius SlimStar USB",
       "mouse": "Logitech M170 Inalambrico"
+    },
+    "red": {
+      "mac_address": "00:1A:2B:3C:4D:01",
+      "tipo_conexion": "Ethernet"
+    },
+    "mantenimiento": {
+      "ultima_revision": "2026-06-01",
+      "observaciones": "Equipo operativo sin fallas reportadas"
+    }
+  },
+  {
+    "equipo_id": "EQ-1002",
+    "tipo": "desktop",
+    "fabricante": "HP",
+    "modelo": "ProDesk 400 G6",
+    "numero_serie": "HP-PD400-ITU-002",
+    "sistema_operativo": "Windows 11 Pro",
+    "estado_hardware": "operativo",
+    "componentes": {
+      "cpu": "Intel Core i5-9500 @ 3.00GHz",
+      "ram_gb": 8,
+      "almacenamiento": "256GB SSD SATA",
+      "gpu": "Intel UHD Graphics 630",
+      "placa_red": "Realtek PCIe GbE"
+    },
+    "perifericos": {
+      "monitor_modelo": "HP V24i 24 pulgadas",
+      "teclado": "HP USB Keyboard",
+      "mouse": "HP USB Optical Mouse"
+    },
+    "red": {
+      "mac_address": "00:1A:2B:3C:4D:02",
+      "tipo_conexion": "Ethernet"
+    },
+    "mantenimiento": {
+      "ultima_revision": "2026-05-28",
+      "observaciones": "Requiere limpieza preventiva en próximo mantenimiento"
+    }
+  },
+  {
+    "equipo_id": "EQ-1003",
+    "tipo": "desktop",
+    "fabricante": "Lenovo",
+    "modelo": "ThinkCentre M720",
+    "numero_serie": "LN-M720-ITU-003",
+    "sistema_operativo": "Ubuntu Desktop 22.04 LTS",
+    "estado_hardware": "operativo",
+    "componentes": {
+      "cpu": "Intel Core i5-8400 @ 2.80GHz",
+      "ram_gb": 16,
+      "almacenamiento": "1TB HDD",
+      "gpu": "Intel UHD Graphics 630",
+      "placa_red": "Intel Ethernet Connection I219-V"
+    },
+    "perifericos": {
+      "monitor_modelo": "Lenovo ThinkVision E24",
+      "teclado": "Lenovo USB Keyboard",
+      "mouse": "Lenovo USB Mouse"
+    },
+    "red": {
+      "mac_address": "00:1A:2B:3C:4D:03",
+      "tipo_conexion": "Ethernet"
+    },
+    "mantenimiento": {
+      "ultima_revision": "2026-05-20",
+      "observaciones": "Disco mecánico con rendimiento bajo, sugerido reemplazo por SSD"
+    }
+  },
+  {
+    "equipo_id": "EQ-1004",
+    "tipo": "notebook",
+    "fabricante": "Dell",
+    "modelo": "Latitude 5420",
+    "numero_serie": "DL-L5420-ITU-004",
+    "sistema_operativo": "Windows 11 Pro",
+    "estado_hardware": "operativo",
+    "componentes": {
+      "cpu": "Intel Core i5-1135G7 @ 2.40GHz",
+      "ram_gb": 16,
+      "almacenamiento": "512GB SSD NVMe",
+      "gpu": "Intel Iris Xe Graphics",
+      "placa_red": "Intel Wi-Fi 6 AX201"
+    },
+    "perifericos": {
+      "monitor_modelo": "Integrado 14 pulgadas",
+      "teclado": "Integrado",
+      "mouse": "Touchpad integrado"
+    },
+    "red": {
+      "mac_address": "00:1A:2B:3C:4D:04",
+      "tipo_conexion": "WiFi"
+    },
+    "mantenimiento": {
+      "ultima_revision": "2026-06-03",
+      "observaciones": "Batería en buen estado"
+    }
+  },
+  {
+    "equipo_id": "EQ-1005",
+    "tipo": "desktop",
+    "fabricante": "Acer",
+    "modelo": "Veriton X2660G",
+    "numero_serie": "AC-VX2660-ITU-005",
+    "sistema_operativo": "Ubuntu Desktop 24.04 LTS",
+    "estado_hardware": "observado",
+    "componentes": {
+      "cpu": "Intel Core i3-9100 @ 3.60GHz",
+      "ram_gb": 8,
+      "almacenamiento": "240GB SSD SATA",
+      "gpu": "Intel UHD Graphics 630",
+      "placa_red": "Realtek PCIe GbE"
+    },
+    "perifericos": {
+      "monitor_modelo": "Samsung S24F350 24 pulgadas",
+      "teclado": "Genius USB Keyboard",
+      "mouse": "Genius USB Mouse"
+    },
+    "red": {
+      "mac_address": "00:1A:2B:3C:4D:05",
+      "tipo_conexion": "Ethernet"
+    },
+    "mantenimiento": {
+      "ultima_revision": "2026-05-15",
+      "observaciones": "Puerto USB frontal con falso contacto"
+    }
+  },
+  {
+    "equipo_id": "EQ-1006",
+    "tipo": "desktop",
+    "fabricante": "Dell",
+    "modelo": "OptiPlex 3080",
+    "numero_serie": "DL-3080-ITU-006",
+    "sistema_operativo": "Windows 10 Pro",
+    "estado_hardware": "operativo",
+    "componentes": {
+      "cpu": "Intel Core i5-10500 @ 3.10GHz",
+      "ram_gb": 8,
+      "almacenamiento": "512GB SSD SATA",
+      "gpu": "Intel UHD Graphics 630",
+      "placa_red": "Intel Ethernet I219-LM"
+    },
+    "perifericos": {
+      "monitor_modelo": "Dell E2420H 24 pulgadas",
+      "teclado": "Dell KB216 USB",
+      "mouse": "Dell MS116 USB"
+    },
+    "red": {
+      "mac_address": "00:1A:2B:3C:4D:06",
+      "tipo_conexion": "Ethernet"
+    },
+    "mantenimiento": {
+      "ultima_revision": "2026-06-05",
+      "observaciones": "Equipo operativo"
     }
   }
 ]
