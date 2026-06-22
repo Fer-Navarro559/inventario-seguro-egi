@@ -173,3 +173,27 @@ Pendiente:
 - Agregar NetworkPolicies.
 - Documentar reglas de firewall / pfSense.
 - Preparar evidencia para la presentación final.
+
+## Carga de datos iniciales en MongoDB
+
+Se completó el archivo `database-mongo/inventario.json` con datos de inventario de hardware para equipos del laboratorio.
+
+El archivo fue copiado al pod de MongoDB con:
+
+kubectl cp database-mongo/inventario.json mongodb-b8c87f687-xcwk7:/tmp/inventario.json
+
+Luego se importó en la base `InventarioDB`, colección `equipos`, mediante:
+
+kubectl exec mongodb-b8c87f687-xcwk7 -- mongoimport --db InventarioDB --collection equipos --file /tmp/inventario.json --jsonArray
+
+Resultado de la importación:
+
+6 document(s) imported successfully. 0 document(s) failed to import.
+
+Validaciones realizadas:
+
+- Colección creada: equipos
+- Cantidad de documentos: 6
+- Consulta de prueba con db.equipos.findOne(): correcta
+
+Con esto, MongoDB no solo queda desplegado en Kubernetes, sino también operativo con datos iniciales del inventario.
