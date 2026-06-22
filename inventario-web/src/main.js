@@ -1,7 +1,7 @@
 import './style.css'
 
 // URL de nuestra API del Backend
-const API_URL = 'http://localhost:3000';
+const API_URL = '/api';
 
 // Elementos del DOM (Login)
 const loginSection = document.getElementById('login-section');
@@ -60,7 +60,7 @@ btnBuscar.addEventListener('click', async () => {
 
     } catch (error) {
         console.error('Error al conectar con el backend:', error);
-        alert('No se pudo conectar con el backend. ¿Está encendido el servidor en el puerto 3000?');
+        alert('No se pudo conectar con el backend.');
     }
 });
 
