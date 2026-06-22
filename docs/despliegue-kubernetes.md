@@ -197,3 +197,37 @@ Validaciones realizadas:
 - Consulta de prueba con db.equipos.findOne(): correcta
 
 Con esto, MongoDB no solo queda desplegado en Kubernetes, sino también operativo con datos iniciales del inventario.
+
+## Namespace dedicado
+
+Para evitar mezclar los recursos del proyecto con otros recursos existentes en el namespace `default`, se creó un namespace dedicado:
+
+inventario-secure
+
+Los manifiestos Kubernetes fueron aplicados en dicho namespace usando la opción `-n inventario-secure`.
+
+Recursos validados dentro del namespace:
+
+- backend
+- frontend
+- mongodb
+- backend-service
+- frontend-service
+- mongodb-service
+- ldap-service
+- sqlserver-service
+- mongodb-pvc
+
+El frontend del namespace `inventario-secure` fue expuesto mediante NodePort 30081:
+
+http://192.168.49.2:30081
+
+Validación del proxy `/api` en el namespace dedicado:
+
+curl http://192.168.49.2:30081/api/health
+
+Respuesta obtenida:
+
+{"status":"OK","message":"Backend funcionando"}
+
+También se volvió a importar el dataset inicial en el MongoDB del namespace `inventario-secure`, validando 6 documentos en la colección `equipos`.
