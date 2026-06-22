@@ -231,3 +231,50 @@ Respuesta obtenida:
 {"status":"OK","message":"Backend funcionando"}
 
 También se volvió a importar el dataset inicial en el MongoDB del namespace `inventario-secure`, validando 6 documentos en la colección `equipos`.
+
+## NetworkPolicies
+
+Se agregaron manifiestos de NetworkPolicy en `k8s/network/` para aplicar un enfoque de menor privilegio dentro del namespace `inventario-secure`.
+
+Políticas creadas:
+
+- `default-deny-all`: bloquea por defecto tráfico ingress y egress no autorizado.
+- `allow-dns-egress`: permite resolución DNS hacia kube-system.
+- `allow-ingress-to-frontend`: permite ingreso externo al frontend por puerto 80.
+- `allow-frontend-to-backend`: permite tráfico del frontend hacia el backend por puerto 3000.
+- `allow-frontend-egress-to-backend`: permite salida del frontend hacia el backend.
+- `allow-backend-to-mongodb`: permite ingreso a MongoDB solamente desde el backend.
+- `allow-backend-egress-to-mongodb`: permite salida del backend hacia MongoDB por puerto 27017.
+- `allow-backend-egress-to-external-services`: permite salida del backend hacia SQL Server externo y LDAP externo.
+
+Flujo permitido:
+
+Usuario externo
+→ frontend
+→ backend
+→ MongoDB
+
+También se permite:
+
+backend
+→ SQL Server externo
+backend
+→ LDAP externo
+
+Flujos no autorizados por diseño:
+
+- frontend → MongoDB
+- frontend → SQL Server
+- frontend → LDAP
+- MongoDB → otros servicios internos
+- tráfico lateral no autorizado entre pods
+
+Luego de aplicar las NetworkPolicies, se validó que la aplicación continuara respondiendo correctamente mediante:
+
+curl http://192.168.49.2:30081/api/health
+
+Respuesta obtenida:
+
+{"status":"OK","message":"Backend funcionando"}
+
+Nota: para que las NetworkPolicies tengan enforcement real en Minikube, el clúster debe utilizar un CNI compatible con NetworkPolicies, por ejemplo Calico.
