@@ -67,6 +67,17 @@ En Kubernetes, SQL Server y LDAP se representan mediante `Service + Endpoints`, 
 
 ## Ejecución con Docker Compose
 
+Antes de levantar el entorno local, crear el archivo `.env` a partir del ejemplo:
+
+```bash
+cp .env.example .env
+```
+
+El archivo `.env` contiene la configuración local del backend, incluyendo MongoDB, SQL Server externo y Active Directory externo expuesto por LDAP.
+
+Este archivo no debe subirse al repositorio.
+
+
 Para levantar el entorno local:
 
 ```bash
