@@ -23,6 +23,10 @@ services:
   backend:
     build: ./backend-api
     container_name: inventario-backend
+    networks:
+      default:
+        aliases:
+          - backend-service
     ports:
       - "3000:3000"
     volumes:
