@@ -1,0 +1,207 @@
+# 1. ConfigMap
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mongo-init-script
+  namespace: egi-project 
+data:
+  init-mongo.js: |
+    db = db.getSiblingDB('inventario-db');
+    
+    db.equipos.insertMany([
+      {
+        _id: "EQ-1001",
+        fabricante: "Dell",
+        modelo: "OptiPlex 7090",
+        CPU: "Intel Core i7",
+        RAM: "16GB",
+        Disco: "512GB SSD",
+        tipo: "desktop",
+        SO: ["Windows 11 Pro", "Ubuntu 22.04 LTS"],
+        monitor: "Dell 24 pulgadas",
+        mouse: "Incluido (Cableado)",
+        teclado: "Incluido (Cableado)"
+      },
+      {
+        _id: "EQ-1002",
+        fabricante: "Lenovo",
+        modelo: "ThinkPad T14",
+        CPU: "Intel Core i5",
+        RAM: "16GB",
+        Disco: "256GB SSD",
+        tipo: "laptop",
+        SO: ["Windows 11 Pro", "Fedora 39"],
+        monitor: "Pantalla integrada 14 pulgadas",
+        mouse: "Trackpad integrado",
+        teclado: "Integrado"
+      },
+      {
+        _id: "EQ-1003",
+        fabricante: "HP",
+        modelo: "EliteDesk 800",
+        CPU: "AMD Ryzen 5",
+        RAM: "8GB",
+        Disco: "256GB SSD",
+        tipo: "desktop",
+        SO: ["Ubuntu 22.04 LTS", "Debian 12"],
+        monitor: "HP 22 pulgadas",
+        mouse: "Incluido (Inalámbrico)",
+        teclado: "Incluido (Inalámbrico)"
+      },
+      {
+        _id: "EQ-1004",
+        fabricante: "Apple",
+        modelo: "MacBook Pro 14",
+        CPU: "Apple M2 Pro",
+        RAM: "16GB",
+        Disco: "512GB SSD",
+        tipo: "laptop",
+        SO: ["macOS Ventura", "Windows 11 Pro"],
+        monitor: "Pantalla Liquid Retina 14.2 pulgadas",
+        mouse: "Trackpad Force Touch",
+        teclado: "Magic Keyboard integrado"
+      },
+      {
+        _id: "EQ-1005",
+        fabricante: "Dell",
+        modelo: "Latitude 5420",
+        CPU: "Intel Core i5",
+        RAM: "8GB",
+        Disco: "256GB SSD",
+        tipo: "laptop",
+        SO: ["Windows 10 Pro", "Ubuntu 20.04 LTS", "Kali Linux"],
+        monitor: "Pantalla integrada 14 pulgadas",
+        mouse: "Trackpad integrado",
+        teclado: "Integrado"
+      },
+      {
+        _id: "EQ-1006",
+        fabricante: "Lenovo",
+        modelo: "IdeaCentre 3",
+        CPU: "AMD Ryzen 3",
+        RAM: "8GB",
+        Disco: "1TB HDD",
+        tipo: "desktop",
+        SO: ["Windows 11 Home", "Linux Mint"],
+        monitor: "Ninguno",
+        mouse: "Incluido (Cableado)",
+        teclado: "Incluido (Cableado)"
+      },
+      {
+        _id: "EQ-1007",
+        fabricante: "Asus",
+        modelo: "ROG Zephyrus G14",
+        CPU: "AMD Ryzen 9",
+        RAM: "32GB",
+        Disco: "1TB SSD",
+        tipo: "laptop",
+        SO: ["Windows 11 Pro", "Ubuntu 22.04 LTS", "Arch Linux"],
+        monitor: "Pantalla integrada 14 pulgadas 120Hz",
+        mouse: "Trackpad integrado",
+        teclado: "Integrado RGB"
+      },
+      {
+        _id: "EQ-1008",
+        fabricante: "HP",
+        modelo: "ProBook 450",
+        CPU: "Intel Core i7",
+        RAM: "16GB",
+        Disco: "512GB SSD",
+        tipo: "laptop",
+        SO: ["Windows 11 Pro", "Red Hat Enterprise Linux"],
+        monitor: "Pantalla integrada 15.6 pulgadas",
+        mouse: "Trackpad integrado",
+        teclado: "Integrado"
+      },
+      {
+        _id: "EQ-1009",
+        fabricante: "Apple",
+        modelo: "Mac mini",
+        CPU: "Apple M2",
+        RAM: "8GB",
+        Disco: "256GB SSD",
+        tipo: "desktop",
+        SO: ["macOS Ventura", "Asahi Linux"],
+        monitor: "Ninguno",
+        mouse: "Ninguno",
+        teclado: "Ninguno"
+      },
+      {
+        _id: "EQ-1010",
+        fabricante: "Dell",
+        modelo: "Precision 3560",
+        CPU: "Intel Core i7",
+        RAM: "32GB",
+        Disco: "1TB SSD",
+        tipo: "laptop",
+        SO: ["Ubuntu 20.04 LTS", "Windows 10 Pro"],
+        monitor: "Pantalla integrada 15.6 pulgadas",
+        mouse: "Trackpad integrado",
+        teclado: "Integrado"
+      }
+    ])
+    
+    db.equipos.createIndex({ tipo: 1 });
+    db.equipos.createIndex({ SO: 1 });
+    db.equipos.createIndex({ CPU: 1 });
+    db.equipos.createIndex({ fabricante: 1 });
+
+---
+# 2. Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: inventario-db-svc
+  namespace: egi-project
+spec:
+  selector:
+    app: inventario-db
+  ports:
+    - protocol: TCP
+      port: 27017
+      targetPort: 27017
+  type: ClusterIP
+
+---
+# 3. Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: inventario-db
+  namespace: egi-project
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: inventario-db
+  template:
+    metadata:
+      labels:
+        app: inventario-db
+    spec:
+      containers:
+      - name: mongodb
+        image: mongo:4.4 
+        args: ["--wiredTigerCacheSizeGB", "0.25"]
+        ports:
+        - containerPort: 27017
+        env:
+        
+        - name: MONGO_INITDB_ROOT_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: mongodb-secret
+              key: mongo-root-username
+        - name: MONGO_INITDB_ROOT_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: mongodb-secret
+              key: mongo-root-password
+        volumeMounts:
+        - name: init-script
+          mountPath: /docker-entrypoint-initdb.d/init-mongo.js
+          subPath: init-mongo.js
+      volumes:
+      - name: init-script
+        configMap:
+          name: mongo-init-script

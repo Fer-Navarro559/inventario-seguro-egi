@@ -1,0 +1,83 @@
+
+los manifiestos deben levantarse en namespace: egi-project
+
+
+kubectl apply -f mongo-secret.yaml
+
+
+kubectl apply -f mongo-deployment.yaml
+
+kubectl exec -it <nombre del pod> -n egi-project -- mongo -u admin -p admin123
+
+
+Agregar un equipo (Insert)
+
+db.equipos.insertOne({
+  _id: "EQ-1011",
+  fabricante: "Acer",
+  modelo: "Predator Helios 300",
+  CPU: "Intel Core i7",
+  RAM: "16GB",
+  Disco: "1TB SSD",
+  tipo: "laptop",
+  SO: ["Windows 11 Home", "Ubuntu 22.04 LTS"],
+  monitor: "Pantalla integrada 15.6 pulgadas",
+  mouse: "Trackpad integrado",
+  teclado: "Integrado RGB"
+})
+
+Actualizar un campo de un equipo específico
+
+db.equipos.updateOne(
+  { _id: "EQ-1001" },
+  { $set: { SO: ["Windows 11 Enterprise", "Pop!_OS"] } }
+)
+
+
+Agregar un nuevo sistema operativo al array sin borrar los existentes
+
+db.equipos.updateOne(
+  { _id: "EQ-1002" },
+  { $push: { SO: "Kali Linux" } }
+)
+
+
+Remover un sistema operativo específico del array
+
+db.equipos.updateOne(
+  { _id: "EQ-1005" },
+  { $pull: { SO: "Kali Linux" } }
+)
+
+Búsquedas filtradas (Utilizando el índice Multikey)
+
+db.equipos.find({ SO: "Ubuntu 22.04 LTS" })
+
+Buscar laptops Dell que tengan "Windows 11 Pro" instalado
+.
+db.equipos.find({
+  tipo: "laptop",
+  fabricante: "Dell",
+  SO: "Windows 11 Pro"
+})
+
+Búsqueda estricta por múltiples elementos
+
+db.equipos.find({
+  SO: { $all: ["Windows 11 Pro", "Ubuntu 22.04 LTS"] }
+})
+
+
+
+Traer todos los equipos con un valor en común
+
+db.equipos.find({ tipo: "laptop" })
+
+Todos los equipos que contengan algún sistema operativo de la familia "Windows"
+
+db.equipos.find({ SO: { $regex: /Windows/ } })
+
+
+Borrar un equipo
+
+db.equipos.deleteOne({ _id: "EQ-1003" })
