@@ -7,6 +7,7 @@ const API_URL = '/api';
 const loginSection = document.getElementById('login-section');
 const loginForm = document.getElementById('login-form');
 const loginError = document.getElementById('login-error');
+const appSection = document.getElementById('search-section');
 
 // Elementos del DOM (Panel de Búsqueda)
 const searchSection = document.getElementById('search-section');
@@ -19,17 +20,47 @@ const resultadoContainer = document.getElementById('resultado-container');
 // 1. Manejo del Login (Simulación LDAP por ahora)
 loginForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const username = document.getElementById('username').value;
+
+    const username = document.getElementById('username').value.trim();
     const contrasenia = document.getElementById('password').value;
 
-    // Aquí irá la petición real al backend más adelante.
-    // Por ahora, simulamos un ingreso exitoso para probar la interfaz:
-    if (username && contrasenia) {
+    if (!username || !contrasenia) {
+        loginError.textContent = 'Ingresá usuario y contraseña.';
+        loginError.style.display = 'block';
+        return;
+    }
+
+    try {
+        const response = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                username,
+                password: contrasenia
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.ok) {
+            loginError.textContent = data.message || 'Credenciales inválidas.';
+            loginError.style.display = 'block';
+            return;
+        }
+
         loginSection.style.display = 'none';
-        searchSection.style.display = 'block';
-        userDisplay.textContent = username;
+        appSection.style.display = 'block';
+        userDisplay.textContent = data.user?.username || username;
         loginError.style.display = 'none';
-    } else {
+
+        if (typeof cargarInventario === 'function') {
+            cargarInventario();
+        }
+    } catch (error) {
+        console.error('Error al iniciar sesión:', error);
+        loginError.textContent = 'No se pudo conectar con el servidor de autenticación.';
         loginError.style.display = 'block';
     }
 });

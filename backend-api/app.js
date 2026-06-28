@@ -5,6 +5,7 @@ require('dotenv').config();
 // Importar los conectores
 const { conectarSQL } = require('./config/dbSql');
 const { conectarMongo } = require('./config/dbMongo');
+const { autenticarConLDAP } = require('./config/ldapClient');
 
 const app = express();
 app.use(cors());
@@ -12,6 +13,72 @@ app.use(express.json());
 
 app.get('/health', (req, res) => {
     res.status(200).json({ status: 'OK', message: 'Backend funcionando' });
+});
+
+
+app.post('/auth/login', async (req, res) => {
+    const { username, usuario, password, contrasenia } = req.body || {};
+
+    const user = username || usuario;
+    const pass = password || contrasenia;
+
+    if (!user || !pass) {
+        return res.status(400).json({
+            ok: false,
+            message: 'Usuario y contraseña son obligatorios'
+        });
+    }
+
+    try {
+        if (process.env.AUTH_MODE === 'demo') {
+            const usuariosDemo = {
+                'admin.test': 'password123',
+                'profe.test': 'password123',
+                'tecnico.test': 'password123'
+            };
+
+            if (usuariosDemo[user] === pass) {
+                return res.status(200).json({
+                    ok: true,
+                    message: 'Login demo exitoso',
+                    user: {
+                        username: user,
+                        authProvider: 'demo'
+                    }
+                });
+            }
+
+            return res.status(401).json({
+                ok: false,
+                message: 'Credenciales inválidas'
+            });
+        }
+
+        const autenticado = await autenticarConLDAP(user, pass);
+
+        if (!autenticado) {
+            return res.status(401).json({
+                ok: false,
+                message: 'Credenciales inválidas'
+            });
+        }
+
+        return res.status(200).json({
+            ok: true,
+            message: 'Login exitoso',
+            user: {
+                username: user,
+                authProvider: 'ldap'
+            }
+        });
+    } catch (error) {
+        console.error('Error en /auth/login:', error.message);
+
+        return res.status(500).json({
+            ok: false,
+            message: 'Error interno de autenticación'
+        });
+    }
 });
 
 const PORT = process.env.PORT || 3000;
