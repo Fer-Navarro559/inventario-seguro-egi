@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: sqlserver-service
+spec:
+  ports:
+    - name: sqlserver
+      protocol: TCP
+      port: 1433
+      targetPort: 1433
+---
+apiVersion: v1
+kind: Endpoints
+metadata:
+  name: sqlserver-service
+subsets:
+  - addresses:
+      - ip: 192.168.1.20
+    ports:
+      - name: sqlserver
+        port: 1433
+        protocol: TCP
