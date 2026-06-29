@@ -4,7 +4,7 @@ require('dotenv').config();
 
 // Importar los conectores
 const { conectarSQL } = require('./config/dbSql');
-const { conectarMongo } = require('./config/dbMongo');
+const { conectarMongo, getDb } = require('./config/dbMongo');
 const { autenticarConLDAP } = require('./config/ldapClient');
 
 const app = express();
@@ -13,6 +13,26 @@ app.use(express.json());
 
 app.get('/health', (req, res) => {
     res.status(200).json({ status: 'OK', message: 'Backend funcionando' });
+});
+
+app.get('/equipos', async (req, res) => {
+    try {
+        const db = getDb();
+        const equipos = await db.collection('equipos').find({}).limit(50).toArray();
+
+        return res.status(200).json({
+            ok: true,
+            count: equipos.length,
+            data: equipos
+        });
+    } catch (error) {
+        console.error('Error en /equipos:', error.message);
+
+        return res.status(500).json({
+            ok: false,
+            message: 'Error al consultar equipos'
+        });
+    }
 });
 
 
