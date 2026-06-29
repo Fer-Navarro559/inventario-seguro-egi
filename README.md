@@ -222,3 +222,9 @@ Pendiente:
 * Validar conectividad real con LDAP / Active Directory externo.
 * Integrar reglas definitivas de pfSense / firewall.
 * Completar pruebas end-to-end con todos los servicios externos disponibles.
+
+## Guía de integración final con VMs
+
+Para conectar el repositorio con las VMs externas de SQL Server, Active Directory/LDAP y pfSense, consultar:
+
+    docs/guia-integracion-vms.md
