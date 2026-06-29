@@ -65,7 +65,7 @@ Los pods principales del sistema fueron desplegados correctamente:
 Se crearon correctamente los siguientes servicios:
 
 - backend-service: ClusterIP, puerto 3000
-- frontend-service: NodePort, puerto 80 expuesto en 30080
+- frontend-service: NodePort, puerto 80 expuesto en 30081
 - mongodb-service: ClusterIP, puerto 27017
 - ldap-service: ClusterIP, puerto 389
 - sqlserver-service: ClusterIP, puerto 1433
@@ -81,7 +81,7 @@ Los servicios externos quedaron representados mediante Endpoints:
 
 El frontend quedó expuesto mediante NodePort en la siguiente URL de Minikube:
 
-http://192.168.49.2:30080
+http://192.168.49.2:30081
 
 La respuesta HTML del frontend fue validada correctamente desde la VM.
 
@@ -91,7 +91,7 @@ El frontend utiliza Nginx para redirigir llamadas desde /api hacia el backend in
 
 Prueba ejecutada:
 
-curl http://192.168.49.2:30080/api/health
+curl http://192.168.49.2:30081/api/health
 
 Respuesta obtenida:
 
@@ -100,7 +100,7 @@ Respuesta obtenida:
 Esto confirma la ruta:
 
 Usuario / navegador
-→ frontend-service:30080
+→ frontend-service:30081
 → Nginx frontend
 → /api/health
 → backend-service:3000/health
