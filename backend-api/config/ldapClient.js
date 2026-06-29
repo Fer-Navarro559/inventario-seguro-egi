@@ -1,29 +1,35 @@
 const ldap = require('ldapjs');
 
+const construirUserDN = (usuario) => {
+    const template = process.env.LDAP_USER_DN_TEMPLATE;
+
+    if (template && template.trim()) {
+        return template.replace(/\{\{username\}\}/g, usuario);
+    }
+
+    return `uid=${usuario},${process.env.LDAP_BASEDN}`;
+};
+
 const autenticarConLDAP = (usuario, contrasenia) => {
     return new Promise((resolve, reject) => {
-        // 1. Crear el cliente apuntando al servidor LDAP
         const client = ldap.createClient({
             url: process.env.LDAP_URL
         });
 
-        // 2. Construir el DN (Distinguished Name) del usuario
-        // Ej: uid=juan.perez,dc=itu,dc=edu
-        const userDN = `uid=${usuario},${process.env.LDAP_BASEDN}`;
+        const userDN = construirUserDN(usuario);
 
-        // 3. Intentar el inicio de sesión (Bind)
         client.bind(userDN, contrasenia, (err) => {
             if (err) {
                 console.log(`Intento de login fallido para: ${usuario}`);
                 client.destroy();
-                return resolve(false); // Credenciales incorrectas
+                return resolve(false);
             }
-            
+
             console.log(`Usuario autenticado exitosamente vía LDAP: ${usuario}`);
             client.destroy();
-            resolve(true); // Autenticación exitosa
+            resolve(true);
         });
     });
 };
 
-module.exports = { autenticarConLDAP };
+module.exports = { autenticarConLDAP, construirUserDN };

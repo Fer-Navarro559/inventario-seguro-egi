@@ -10,3 +10,5 @@ data:
   SQL_DATABASE: "UbicacionDB"
   LDAP_URL: "ldap://ldap-service:389"
   LDAP_BASEDN: "dc=itu,dc=edu"
+  LDAP_USER_DN_TEMPLATE: "uid={{username}},dc=itu,dc=edu"
+  AUTH_MODE: "ldap"
